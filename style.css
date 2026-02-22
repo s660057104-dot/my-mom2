@@ -1,0 +1,137 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Kanit', sans-serif; /* ใช้ฟอนต์ Kanit ให้อ่านง่าย */
+}
+
+body {
+    background-color: #f0f4f8; /* สีพื้นหลังสว่างๆ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.bmi-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden; /* เพื่อให้มุมมนทำงานกับ Header */
+}
+
+.card-header {
+    background-color: #112e51; /* สีน้ำเงินเข้มตามภาพ */
+    color: #ffffff;
+    text-align: center;
+    padding: 18px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.card-body {
+    padding: 0;
+}
+
+.form-group {
+    display: flex;
+    border-bottom: 1px solid #f0f0f0; /* เส้นคั่นแต่ละแถว */
+}
+
+.form-group:last-child {
+    border-bottom: none;
+}
+
+.label {
+    width: 35%;
+    padding: 20px;
+    font-weight: 500;
+    color: #333;
+    display: flex;
+    align-items: flex-start;
+    border-right: 1px solid #f0f0f0;
+}
+
+.input-wrapper {
+    width: 65%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ตกแต่งช่องกรอกข้อมูล */
+input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #8ca6c8;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[readonly] {
+    background-color: #f9fbfd;
+    border: 1px solid #b8cce4;
+    color: #112e51;
+    font-weight: 600;
+}
+
+input[type="number"]:focus {
+    border-color: #112e51;
+}
+
+.unit {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* ตกแต่งปุ่ม */
+.btn-primary {
+    background-color: #112e51;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #1b4578; /* สีสว่างขึ้นนิดหน่อยตอนเอาเมาส์ชี้ */
+}
+/* =========================================
+   ส่วนรองรับหน้าจอมือถือ (Responsive Design)
+   ========================================= */
+@media screen and (max-width: 500px) {
+    .form-group {
+        flex-direction: column; /* เปลี่ยนการเรียงจาก ซ้าย-ขวา เป็น บน-ล่าง */
+    }
+
+    .label {
+        width: 100%; /* ให้หัวข้อกว้างเต็ม 100% ของจอ */
+        padding: 15px 20px 5px 20px; /* ปรับช่องว่างด้านล่างให้ชิดช่องกรอกมากขึ้น */
+        border-right: none; /* เอาเส้นคั่นแนวตั้งออกเพราะไม่ได้ใช้แล้ว */
+    }
+
+    .input-wrapper {
+        width: 100%; /* ให้ช่องกรอกกว้างเต็ม 100% ของจอ */
+        padding: 5px 20px 20px 20px; /* ปรับช่องว่างด้านบนให้พอดีกัน */
+    }
+    
+    .card-header h2 {
+        font-size: 16px; /* ลดขนาดตัวอักษรหัวเรื่องลงนิดหน่อยเพื่อไม่ให้ล้นจอ */
+    }
+}
